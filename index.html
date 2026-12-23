@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --accent: #06b6d4;
+      --border: #e2e8f0;
+      --shadow: 0 20px 40px -15px rgba(15, 23, 42, 0.1);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(79, 70, 229, 0.12), transparent 40%),
+        radial-gradient(circle at 85% 20%, rgba(6, 182, 212, 0.12), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    /* Header */
+    header {
+      padding: 20px 0;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      font-size: 1.2rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      display: inline-block;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--primary);
+    }
+
+    /* Hero */
+    main {
+      flex: 1;
+    }
+
+    .hero {
+      padding: 72px 0 64px;
+      text-align: center;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 6px 14px;
+      margin-bottom: 24px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--primary);
+      background-color: rgba(79, 70, 229, 0.1);
+      border: 1px solid rgba(79, 70, 229, 0.2);
+      border-radius: 999px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 5vw, 4rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      max-width: 780px;
+      margin: 0 auto 20px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.125rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin: 0 auto 36px;
+    }
+
+    .actions {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 26px;
+      border-radius: 10px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+    }
+
+    .btn:focus-visible {
+      outline: 3px solid rgba(79, 70, 229, 0.35);
+      outline-offset: 2px;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 10px 20px -10px rgba(79, 70, 229, 0.65);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--primary-hover);
+      transform: translateY(-2px);
+    }
+
+    .btn-secondary {
+      background-color: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: #cbd5e1;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px -12px rgba(15, 23, 42, 0.2);
+    }
+
+    /* Features */
+    .features {
+      padding: 24px 0 80px;
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 48px -18px rgba(15, 23, 42, 0.14);
+    }
+
+    .icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      font-size: 1.25rem;
+      background: linear-gradient(135deg, rgba(79, 70, 229, 0.12), rgba(6, 182, 212, 0.12));
+      color: var(--primary);
+    }
+
+    .card h2 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: -0.01em;
+    }
+
+    .card p {
+      font-size: 0.96rem;
+      color: var(--muted);
+    }
+
+    /* About banner */
+    .about {
+      padding-bottom: 80px;
+    }
+
+    .about-card {
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      color: #f8fafc;
+      border-radius: calc(var(--radius) + 4px);
+      padding: 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .about-card h2 {
+      font-size: 1.5rem;
+      margin-bottom: 8px;
+      letter-spacing: -0.02em;
+    }
+
+    .about-card p {
+      color: #cbd5e1;
+      max-width: 560px;
+    }
+
+    .btn-light {
+      background-color: #ffffff;
+      color: #0f172a;
+      white-space: nowrap;
+    }
+
+    .btn-light:hover {
+      background-color: #e2e8f0;
+      transform: translateY(-2px);
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--muted);
+      background-color: rgba(255, 255, 255, 0.6);
+    }
+
+    /* Responsive */
+    @media (max-width: 820px) {
+      .feature-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .about-card {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 32px;
+      }
+    }
+
+    @media (max-width: 520px) {
+      .hero {
+        padding: 48px 0 44px;
+      }
+
+      .nav-links {
+        gap: 16px;
+      }
+
+      .actions .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav aria-label="Main navigation">
+        <a href="#top" class="brand">
+          <span class="brand-dot" aria-hidden="true"></span>
+          MySite
+        </a>
+        <ul class="nav-links">
+          <li><a href="#features">Highlights</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="badge">Glad you&apos;re here</div>
+        <h1>Welcome to your new <span>digital home</span></h1>
+        <p>
+          A clean, responsive starter page styled with modern CSS. Open it in any browser,
+          customize the colors and copy, and make it your own.
+        </p>
+        <div class="actions">
+          <a href="#features" class="btn btn-primary">Explore highlights</a>
+          <a href="#about" class="btn btn-secondary">Learn more</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="features" aria-label="Highlights">
+      <div class="container">
+        <div class="feature-grid">
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">&#9889;</div>
+            <h2>Fast &amp; Lightweight</h2>
+            <p>
+              Built with pure HTML and CSS in a single self-contained file—no frameworks
+              or external assets required.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">&#128241;</div>
+            <h2>Responsive Layout</h2>
+            <p>
+              Flexbox and CSS Grid adapt smoothly across desktop monitors, tablets,
+              and mobile screens.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">&#127912;</div>
+            <h2>Easy to Customize</h2>
+            <p>
+              Update the color palette, radius, and shadows in seconds using the CSS
+              variables defined in <code>:root</code>.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="about" id="about">
+      <div class="container">
+        <div class="about-card">
+          <div>
+            <h2>Ready to personalize this page?</h2>
+            <p>
+              Edit the text inside the HTML tags and tweak the CSS variables at the top of
+              the stylesheet to match your brand, portfolio, or project.
+            </p>
+          </div>
+          <a href="#top" class="btn btn-light">Back to top</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2026 MySite. All rights reserved.</p>
+    </div>
+  </footer>
+</body>
+</html>
